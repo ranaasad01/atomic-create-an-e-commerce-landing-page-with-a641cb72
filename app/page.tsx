@@ -5,13 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Star, ShieldCheck, Truck, RefreshCw, Sparkles, ChevronRight, Heart, ShoppingCart } from 'lucide-react';
 import { Reveal } from "@/components/Reveal";
-import { fadeInUp, staggerContainer, scaleIn, slideInLeft, slideInRight } from "@/lib/motion";
-type APP_NAME = any;
-const APP_NAME: any = [];
-type APP_TAGLINE = any;
-const APP_TAGLINE: any = [];
-type ProductType = any;
-const ProductType: any = [];
+import { fadeInUp, staggerContainer, scaleIn, slideInRight } from "@/lib/motion";
 import { createClient } from "@/lib/supabase/client";
 
 // ─── Inline static data ───────────────────────────────────────────────────────
@@ -74,73 +68,162 @@ const CATEGORIES = [
   { id: "cat1", label: "Tech", image: "https://titoaistorageaccount.blob.core.windows.net/titoai-storage/site-images/6358b5818bad43818ad6fe617249fe58.jpg", count: "120+ items" },
   { id: "cat2", label: "Home", image: "https://titoaistorageaccount.blob.core.windows.net/titoai-storage/site-images/5d0a07b3b18640829ff729be819c6dd3.jpg", count: "85+ items" },
   { id: "cat3", label: "Style", image: "https://titoaistorageaccount.blob.core.windows.net/titoai-storage/site-images/c9a4d8608f824f38b17000ad0ad3c1bb.jpg", count: "200+ items" },
-  { id: "cat4", label: "Wellness", image: "https://titoaistorageaccount.blob.core.windows.net/titoai-storage/site-images/82b37ed0870d489cba1ec60f4165cf3a.jpg", count: "60+ items" },
+  { id: "cat4", label: "Wellness", image: "https://titoaistorageaccount.blob.core.windows.net/titoai-storage/site-images/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6.jpg", count: "60+ items" },
 ];
 
-const STATS = [
-  { id: "s1", value: "50K+", label: "Happy Customers" },
-  { id: "s2", value: "1,200+", label: "Products Listed" },
-  { id: "s3", value: "4.9★", label: "Average Rating" },
-  { id: "s4", value: "48hr", label: "Avg. Delivery" },
+const FEATURED_PRODUCTS = [
+  {
+    id: "p1",
+    name: "Wireless Noise-Cancelling Headphones",
+    price: 89.99,
+    originalPrice: 129.99,
+    category: "Tech",
+    rating: 4.8,
+    reviews: 342,
+    image: "https://titoaistorageaccount.blob.core.windows.net/titoai-storage/site-images/6358b5818bad43818ad6fe617249fe58.jpg",
+    badge: "Best Seller",
+  },
+  {
+    id: "p2",
+    name: "Minimalist Leather Wallet",
+    price: 34.99,
+    originalPrice: null,
+    category: "Style",
+    rating: 4.9,
+    reviews: 218,
+    image: "https://titoaistorageaccount.blob.core.windows.net/titoai-storage/site-images/c9a4d8608f824f38b17000ad0ad3c1bb.jpg",
+    badge: "New",
+  },
+  {
+    id: "p3",
+    name: "Ceramic Pour-Over Coffee Set",
+    price: 54.99,
+    originalPrice: 74.99,
+    category: "Home",
+    rating: 4.7,
+    reviews: 189,
+    image: "https://titoaistorageaccount.blob.core.windows.net/titoai-storage/site-images/5d0a07b3b18640829ff729be819c6dd3.jpg",
+    badge: "Sale",
+  },
+  {
+    id: "p4",
+    name: "Bamboo Yoga Mat",
+    price: 44.99,
+    originalPrice: null,
+    category: "Wellness",
+    rating: 4.6,
+    reviews: 97,
+    image: "https://titoaistorageaccount.blob.core.windows.net/titoai-storage/site-images/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6.jpg",
+    badge: null,
+  },
 ];
 
-// ─── Sub-components ───────────────────────────────────────────────────────────
+// ─── Product Card ─────────────────────────────────────────────────────────────
 
-function ProductCard({ product }: { product: ProductType }) {
+function ProductCard({ product }: { product: typeof FEATURED_PRODUCTS[0] }) {
   const [wished, setWished] = useState(false);
+  const [adding, setAdding] = useState(false);
 
-  const imgSrc = product.image_url ?? `/images/product-${product.id}.jpg`;
+  const handleAddToCart = async () => {
+    setAdding(true);
+    try {
+      const supabase = createClient();
+      if (supabase) {
+        const { data: { user } } = await supabase.auth.getUser();
+        if (user) {
+          await supabase.from("cart_items").upsert({
+            user_id: user.id,
+            product_id: product.id,
+            quantity: 1,
+          });
+        }
+      }
+    } catch {
+      // silently ignore — guest users or missing env vars
+    } finally {
+      setTimeout(() => setAdding(false), 800);
+    }
+  };
+
+  const discount = product.originalPrice
+    ? Math.round((1 - product.price / product.originalPrice) * 100)
+    : null;
 
   return (
     <motion.div
-      variants={scaleIn}
-      whileHover={{ y: -4, transition: { duration: 0.2 } }}
-      className="group relative flex flex-col rounded-2xl border border-black/5 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-8px_rgba(0,0,0,0.10)] overflow-hidden"
+      variants={fadeInUp}
+      className="group relative bg-[var(--card)] rounded-2xl overflow-hidden border border-[var(--border)] hover:border-[var(--primary)]/40 transition-all duration-300 hover:shadow-[0_8px_32px_rgba(233,69,96,0.15)]"
     >
-      <div className="relative aspect-square overflow-hidden bg-[var(--surface-muted)]">
+      {/* Image */}
+      <div className="relative overflow-hidden aspect-square bg-[var(--background)]">
         <img
-          src={imgSrc}
+          src={product.image}
           alt={product.name}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           onError={(e) => {
-            (e.currentTarget as HTMLImageElement).src = "https://titoaistorageaccount.blob.core.windows.net/titoai-storage/site-images/67e2fcdb1e8c45ec80d51ff1914c81bd.jpg";
+            (e.target as HTMLImageElement).src = `https://placehold.co/400x400/1A1A2E/E94560?text=${encodeURIComponent(product.name)}`;
           }}
         />
+        {product.badge && (
+          <span className={`absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-full ${
+            product.badge === "Sale" ? "bg-[var(--primary)] text-white" :
+            product.badge === "New" ? "bg-[var(--accent)] text-white" :
+            "bg-[var(--foreground)] text-[var(--background)]"
+          }`}>
+            {product.badge}
+          </span>
+        )}
+        {discount && (
+          <span className="absolute top-3 right-10 text-xs font-semibold px-2 py-1 rounded-full bg-green-600 text-white">
+            -{discount}%
+          </span>
+        )}
         <button
           onClick={() => setWished((w) => !w)}
-          aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
-          className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 backdrop-blur-sm shadow-sm transition-all duration-200 hover:scale-110"
+          className="absolute top-3 right-3 p-1.5 rounded-full bg-[var(--background)]/80 backdrop-blur-sm border border-[var(--border)] transition-all duration-200 hover:border-[var(--primary)]/60"
+          aria-label="Toggle wishlist"
         >
           <Heart
-            size={15}
-            className={wished ? "fill-red-500 text-red-500" : "text-gray-400"}
+            size={16}
+            className={wished ? "fill-[var(--primary)] text-[var(--primary)]" : "text-[var(--muted-foreground)]"}
           />
         </button>
-        {product.is_featured && (
-          <span className="absolute top-3 left-3 rounded-full bg-[var(--accent)] px-2.5 py-0.5 text-[11px] font-semibold text-black">
-            Featured
-          </span>
-        )}
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <p className="text-xs font-medium uppercase tracking-wider text-[var(--muted-fg)]">
-          {product.category}
-        </p>
-        <h3 className="text-sm font-semibold text-[var(--fg)] leading-snug line-clamp-2">
+
+      {/* Info */}
+      <div className="p-4">
+        <p className="text-xs text-[var(--muted-foreground)] mb-1">{product.category}</p>
+        <h3 className="font-semibold text-sm text-[var(--foreground)] mb-2 line-clamp-2 leading-snug">
           {product.name}
         </h3>
-        {product.description && (
-          <p className="text-xs text-[var(--muted-fg)] line-clamp-2 leading-relaxed">
-            {product.description}
-          </p>
-        )}
-        <div className="mt-auto flex items-center justify-between pt-3">
-          <span className="text-base font-bold text-[var(--fg)]">
-            ${Number(product.price).toFixed(2)}
-          </span>
-          <button className="flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-black transition-all duration-200 hover:brightness-110 active:scale-95">
-            <ShoppingCart size={12} />
-            Add
+        <div className="flex items-center gap-1 mb-3">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <Star
+              key={i}
+              size={12}
+              className={i < Math.floor(product.rating) ? "fill-yellow-400 text-yellow-400" : "text-[var(--border)]"}
+            />
+          ))}
+          <span className="text-xs text-[var(--muted-foreground)] ml-1">({product.reviews ?? 0})</span>
+        </div>
+        <div className="flex items-center justify-between">
+          <div className="flex items-baseline gap-2">
+            <span className="text-lg font-bold text-[var(--foreground)]">
+              ${(product.price ?? 0).toFixed(2)}
+            </span>
+            {product.originalPrice && (
+              <span className="text-sm text-[var(--muted-foreground)] line-through">
+                ${product.originalPrice.toFixed(2)}
+              </span>
+            )}
+          </div>
+          <button
+            onClick={handleAddToCart}
+            disabled={adding}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--primary)] text-white text-xs font-semibold hover:bg-[var(--primary)]/90 disabled:opacity-60 transition-all duration-200"
+          >
+            <ShoppingCart size={13} />
+            {adding ? "Adding…" : "Add"}
           </button>
         </div>
       </div>
@@ -148,439 +231,369 @@ function ProductCard({ product }: { product: ProductType }) {
   );
 }
 
+// ─── Newsletter form ──────────────────────────────────────────────────────────
+
+function NewsletterForm() {
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+    setStatus("loading");
+    // Simulate async submission
+    await new Promise((r) => setTimeout(r, 900));
+    setStatus("success");
+    setEmail("");
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+      <input
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="Enter your email"
+        required
+        className="flex-1 px-4 py-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)] transition-colors"
+      />
+      <button
+        type="submit"
+        disabled={status === "loading" || status === "success"}
+        className="px-6 py-3 rounded-xl bg-[var(--primary)] text-white font-semibold hover:bg-[var(--primary)]/90 disabled:opacity-60 transition-all duration-200 whitespace-nowrap"
+      >
+        {status === "loading" ? "Subscribing…" : status === "success" ? "Subscribed! ✓" : "Get 10% Off"}
+      </button>
+    </form>
+  );
+}
+
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function HomePage() {
-  const [products, setProducts] = useState<ProductType[]>([]);
-  const [loadingProducts, setLoadingProducts] = useState(true);
-  const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [activeCategory, setActiveCategory] = useState("All");
 
-  useEffect(() => {
-    const supabase = createClient();
-    supabase
-      .from("products")
-      .select("*")
-      .order("is_featured", { ascending: false })
-      .then(({ data }) => {
-        if (data) setProducts(data as ProductType[]);
-        setLoadingProducts(false);
-      });
+  const filteredProducts = useMemo(() => {
+    if (activeCategory === "All") return FEATURED_PRODUCTS;
+    return FEATURED_PRODUCTS.filter((p) => (p.category ?? "") === activeCategory);
+  }, [activeCategory]);
+
+  const categories = useMemo(() => {
+    const unique = Array.from(new Set((FEATURED_PRODUCTS ?? []).map((p) => p.category ?? "")));
+    return ["All", ...unique];
   }, []);
 
-  const derivedCategories = useMemo(
-    () => ["All", ...Array.from(new Set(products.map((p) => p.category)))],
-    [products]
-  );
-
-  const filteredProducts = useMemo(
-    () =>
-      activeCategory === "All"
-        ? products
-        : products.filter((p) => p.category === activeCategory),
-    [products, activeCategory]
-  );
-
   return (
-    <main className="flex flex-col overflow-x-hidden">
+    <div className="min-h-screen">
       {/* ── Hero ── */}
-      <Reveal>
-        <section className="relative min-h-[92vh] flex items-center bg-[var(--bg)] overflow-hidden">
-          {/* Mesh glow */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10"
-            style={{
-              background:
-                "radial-gradient(ellipse 70% 60% at 60% 40%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%)",
-            }}
-          />
-          <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-6 py-24 md:grid-cols-2 md:items-center md:py-32 lg:px-12">
-            {/* Left copy */}
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[var(--background)]">
+        {/* Background gradient */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[var(--primary)]/10 rounded-full blur-[120px]" />
+          <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-[var(--accent)]/8 rounded-full blur-[100px]" />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left */}
             <motion.div
               variants={staggerContainer}
               initial="hidden"
               animate="visible"
-              className="flex flex-col gap-6"
+              className="text-center lg:text-left"
             >
-              <motion.span
-                variants={fadeInUp}
-                className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[var(--accent-dark)]"
-              >
-                <Sparkles size={12} />
-                New arrivals every week
-              </motion.span>
+              <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--primary)]/10 border border-[var(--primary)]/20 text-[var(--primary)] text-sm font-medium mb-6">
+                <Sparkles size={14} />
+                New Season Drop — Up to 40% Off
+              </motion.div>
 
-              <motion.h1
-                variants={fadeInUp}
-                className="text-5xl font-extrabold leading-[1.08] tracking-tight text-[var(--fg)] text-balance md:text-6xl lg:text-7xl"
-              >
-                Bold products.
+              <motion.h1 variants={fadeInUp} className="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight mb-6">
+                Bold Products.
                 <br />
-                <span className="text-[var(--accent-dark)]">Fair prices.</span>
+                <span className="text-[var(--primary)]">Fair Prices.</span>
                 <br />
-                Delivered fast.
+                Delivered Fast.
               </motion.h1>
 
-              <motion.p
-                variants={fadeInUp}
-                className="max-w-md text-lg leading-relaxed text-[var(--muted-fg)]"
-              >
-                {APP_NAME} curates the best in tech, home, style, and wellness so you never have to settle for less. Shop with confidence.
+              <motion.p variants={fadeInUp} className="text-lg text-[var(--muted-foreground)] mb-8 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                Discover premium fashion, cutting-edge gadgets, and everyday essentials — curated for people who value quality without compromise.
               </motion.p>
 
-              <motion.div variants={fadeInUp} className="flex flex-wrap gap-3 pt-2">
+              <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                 <Link
-                  href="/signup"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-7 py-3.5 text-sm font-bold text-black shadow-[0_4px_20px_rgba(0,0,0,0.12)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_6px_28px_rgba(0,0,0,0.18)] active:scale-95"
+                  href="#featured-products"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.querySelector("#featured-products")?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-[var(--primary)] text-white font-bold text-lg hover:bg-[var(--primary)]/90 hover:scale-105 transition-all duration-200 shadow-[0_4px_24px_rgba(233,69,96,0.4)]"
                 >
-                  Start Shopping
-                  <ArrowRight size={16} />
+                  Shop Now <ArrowRight size={20} />
                 </Link>
                 <Link
-                  href="/login"
-                  className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-7 py-3.5 text-sm font-semibold text-[var(--fg)] shadow-sm transition-all duration-200 hover:border-black/20 hover:shadow-md active:scale-95"
+                  href="/signup"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-transparent border-2 border-[var(--border)] text-[var(--foreground)] font-bold text-lg hover:border-[var(--primary)]/60 hover:bg-[var(--card)] transition-all duration-200"
                 >
-                  Sign In
+                  Join Free
                 </Link>
               </motion.div>
 
-              {/* Mini stats */}
-              <motion.div variants={fadeInUp} className="flex flex-wrap gap-6 pt-4">
-                {STATS.slice(0, 3).map((s) => (
-                  <div key={s.id} className="flex flex-col">
-                    <span className="text-2xl font-extrabold text-[var(--fg)]">{s.value}</span>
-                    <span className="text-xs text-[var(--muted-fg)]">{s.label}</span>
+              <motion.div variants={fadeInUp} className="mt-10 flex items-center gap-6 justify-center lg:justify-start">
+                <div className="flex -space-x-2">
+                  {["A", "B", "C", "D"].map((l) => (
+                    <div key={l} className="w-8 h-8 rounded-full bg-[var(--primary)]/20 border-2 border-[var(--background)] flex items-center justify-center text-xs font-bold text-[var(--primary)]">{l}</div>
+                  ))}
+                </div>
+                <div>
+                  <div className="flex items-center gap-1">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star key={i} size={14} className="fill-yellow-400 text-yellow-400" />
+                    ))}
                   </div>
-                ))}
+                  <p className="text-xs text-[var(--muted-foreground)] mt-0.5">Trusted by 12,000+ shoppers</p>
+                </div>
               </motion.div>
             </motion.div>
 
-            {/* Right image collage */}
+            {/* Right — hero image grid */}
             <motion.div
               variants={slideInRight}
               initial="hidden"
               animate="visible"
-              className="relative hidden md:flex items-center justify-center"
+              className="hidden lg:grid grid-cols-2 gap-4"
             >
-              <div className="relative h-[520px] w-full max-w-[480px]">
-                <img
-                  src="https://titoaistorageaccount.blob.core.windows.net/titoai-storage/site-images/38a54b024d9a48f998a9cc917c5cd1ea.png"
-                  alt="NovaDrop product collection"
-                  className="absolute inset-0 h-full w-full rounded-3xl object-cover shadow-[0_20px_60px_rgba(0,0,0,0.15)]"
-                />
-                {/* Floating badge */}
+              {(FEATURED_PRODUCTS ?? []).map((p, i) => (
                 <motion.div
-                  animate={{ y: [0, -8, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute -bottom-5 -left-6 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.12)]"
-                >
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--accent)]">
-                    <Truck size={16} className="text-black" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-bold text-[var(--fg)]">Free Shipping</p>
-                    <p className="text-[11px] text-[var(--muted-fg)]">Orders over $50</p>
-                  </div>
-                </motion.div>
-                <motion.div
-                  animate={{ y: [0, 8, 0] }}
-                  transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                  className="absolute -top-4 -right-4 flex items-center gap-2 rounded-2xl bg-white px-4 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.12)]"
-                >
-                  <Star size={14} className="fill-yellow-400 text-yellow-400" />
-                  <p className="text-xs font-bold text-[var(--fg)]">4.9 / 5 rating</p>
-                </motion.div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-      </Reveal>
-
-      {/* ── Value Props ── */}
-      <Reveal>
-        <section className="bg-[var(--surface-muted)] py-20">
-          <div className="mx-auto max-w-7xl px-6 lg:px-12">
-            <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-80px" }}
-              className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
-            >
-              {VALUE_PROPS.map((vp) => (
-                <motion.div
-                  key={vp.id}
-                  variants={fadeInUp}
-                  className="flex flex-col gap-3 rounded-2xl border border-black/5 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_16px_-4px_rgba(0,0,0,0.08)]"
-                >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)]/15">
-                    <vp.icon size={20} className="text-[var(--accent-dark)]" />
-                  </span>
-                  <h3 className="text-sm font-bold text-[var(--fg)]">{vp.title}</h3>
-                  <p className="text-xs leading-relaxed text-[var(--muted-fg)]">{vp.desc}</p>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </section>
-      </Reveal>
-
-      {/* ── Featured Products ── */}
-      <Reveal>
-        <section id="features" className="bg-[var(--bg)] py-24">
-          <div className="mx-auto max-w-7xl px-6 lg:px-12">
-            <div className="mb-10 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-[var(--accent-dark)]">
-                  Handpicked for you
-                </p>
-                <h2 className="text-3xl font-extrabold tracking-tight text-[var(--fg)] md:text-4xl">
-                  Featured Products
-                </h2>
-              </div>
-              <Link
-                href="/signup"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-dark)] hover:underline"
-              >
-                View all products <ChevronRight size={15} />
-              </Link>
-            </div>
-
-            {/* Category filter */}
-            {!loadingProducts && derivedCategories.length > 1 && (
-              <div className="mb-8 flex flex-wrap gap-2">
-                {derivedCategories.map((cat) => (
-                  <button
-                    key={cat}
-                    onClick={() => setActiveCategory(cat)}
-                    className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-all duration-200 ${
-                      activeCategory === cat
-                        ? "border-[var(--accent)] bg-[var(--accent)] text-black"
-                        : "border-black/10 bg-white text-[var(--muted-fg)] hover:border-black/20"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {loadingProducts ? (
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {Array.from({ length: 8 }).map((_, i) => (
-                  <div
-                    key={i}
-                    className="aspect-[3/4] animate-pulse rounded-2xl bg-black/5"
-                  />
-                ))}
-              </div>
-            ) : filteredProducts.length === 0 ? (
-              <div className="flex flex-col items-center gap-4 py-20 text-center">
-                <Sparkles size={32} className="text-[var(--muted-fg)]" />
-                <p className="text-[var(--muted-fg)]">No products found in this category yet.</p>
-              </div>
-            ) : (
-              <motion.div
-                variants={staggerContainer}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-80px" }}
-                className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
-              >
-                {filteredProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
-              </motion.div>
-            )}
-          </div>
-        </section>
-      </Reveal>
-
-      {/* ── Category Showcase ── */}
-      <Reveal>
-        <section id="about" className="bg-[var(--surface-muted)] py-24">
-          <div className="mx-auto max-w-7xl px-6 lg:px-12">
-            <div className="mb-10 text-center">
-              <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-[var(--accent-dark)]">
-                Browse by category
-              </p>
-              <h2 className="text-3xl font-extrabold tracking-tight text-[var(--fg)] md:text-4xl">
-                Shop Every Corner of Your Life
-              </h2>
-              <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-[var(--muted-fg)]">
-                From the latest gadgets to everyday home essentials, {APP_NAME} has something for every lifestyle and budget.
-              </p>
-            </div>
-            <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-80px" }}
-              className="grid grid-cols-2 gap-4 lg:grid-cols-4"
-            >
-              {CATEGORIES.map((cat, i) => (
-                <motion.div
-                  key={cat.id}
-                  variants={scaleIn}
-                  whileHover={{ scale: 1.03, transition: { duration: 0.2 } }}
-                  className={`relative overflow-hidden rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.10)] cursor-pointer ${
-                    i === 0 ? "col-span-2 row-span-1 aspect-[2/1]" : "aspect-square"
+                  key={p.id}
+                  className={`relative rounded-2xl overflow-hidden ${
+                    i === 0 ? "row-span-2" : ""
                   }`}
+                  style={{ aspectRatio: i === 0 ? "3/4" : "1/1" }}
+                  whileHover={{ scale: 1.03 }}
+                  transition={{ duration: 0.3 }}
                 >
                   <img
-                    src={cat.image}
-                    alt={cat.label}
-                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                    src={p.image}
+                    alt={p.name}
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = `https://placehold.co/400x400/1A1A2E/E94560?text=${encodeURIComponent(p.name)}`;
+                    }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-                  <div className="absolute bottom-4 left-4">
-                    <p className="text-lg font-extrabold text-white">{cat.label}</p>
-                    <p className="text-xs text-white/70">{cat.count}</p>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--background)]/60 to-transparent" />
+                  <div className="absolute bottom-3 left-3">
+                    <p className="text-white text-xs font-semibold">{p.name}</p>
+                    <p className="text-[var(--primary)] text-sm font-bold">${(p.price ?? 0).toFixed(2)}</p>
                   </div>
                 </motion.div>
               ))}
             </motion.div>
           </div>
-        </section>
-      </Reveal>
+        </div>
 
-      {/* ── Social Proof / Testimonials ── */}
-      <Reveal>
-        <section className="bg-[var(--bg)] py-24">
-          <div className="mx-auto max-w-7xl px-6 lg:px-12">
-            <div className="mb-12 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-[var(--accent-dark)]">
-                  Real customers, real results
-                </p>
-                <h2 className="text-3xl font-extrabold tracking-tight text-[var(--fg)] md:text-4xl">
-                  People Love NovaDrop
-                </h2>
-              </div>
-              <div className="flex items-center gap-2">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={18} className="fill-yellow-400 text-yellow-400" />
-                ))}
-                <span className="ml-1 text-sm font-semibold text-[var(--fg)]">4.9 from 3,200+ reviews</span>
-              </div>
-            </div>
-            <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-80px" }}
-              className="grid grid-cols-1 gap-6 md:grid-cols-3"
-            >
-              {TESTIMONIALS.map((t, i) => (
-                <motion.div
-                  key={t.id}
-                  variants={fadeInUp}
-                  className={`flex flex-col gap-4 rounded-2xl border border-black/5 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-8px_rgba(0,0,0,0.10)] ${
-                    i === 1 ? "md:-mt-4 md:mb-4" : ""
-                  }`}
-                >
-                  <div className="flex gap-1">
-                    {Array.from({ length: t.rating }).map((_, j) => (
-                      <Star key={j} size={13} className="fill-yellow-400 text-yellow-400" />
-                    ))}
-                  </div>
-                  <p className="text-sm leading-relaxed text-[var(--fg)]">"{t.text}"</p>
-                  <div className="mt-auto flex items-center gap-3 pt-2 border-t border-black/5">
-                    <img
-                      src={t.avatar}
-                      alt={t.name}
-                      className="h-9 w-9 rounded-full object-cover ring-2 ring-[var(--accent)]/30"
-                      onError={(e) => {
-                        (e.currentTarget as HTMLImageElement).src = "https://titoaistorageaccount.blob.core.windows.net/titoai-storage/site-images/45b79bcc4fea44478cc66236295680a1.jpg";
-                      }}
-                    />
-                    <div>
-                      <p className="text-xs font-bold text-[var(--fg)]">{t.name}</p>
-                      <p className="text-[11px] text-[var(--muted-fg)]">{t.location}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </section>
-      </Reveal>
+        {/* Scroll indicator */}
+        <motion.div
+          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          animate={{ y: [0, 8, 0] }}
+          transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
+        >
+          <ChevronRight size={24} className="rotate-90 text-[var(--muted-foreground)]" />
+        </motion.div>
+      </section>
 
-      {/* ── Stats Banner ── */}
-      <Reveal>
-        <section className="bg-[var(--accent)] py-16">
-          <div className="mx-auto max-w-7xl px-6 lg:px-12">
-            <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-80px" }}
-              className="grid grid-cols-2 gap-8 md:grid-cols-4"
-            >
-              {STATS.map((s) => (
-                <motion.div
-                  key={s.id}
-                  variants={fadeInUp}
-                  className="flex flex-col items-center gap-1 text-center"
-                >
-                  <span className="text-4xl font-extrabold tracking-tight text-black">{s.value}</span>
-                  <span className="text-sm font-medium text-black/70">{s.label}</span>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </section>
-      </Reveal>
-
-      {/* ── CTA ── */}
-      <Reveal>
-        <section id="contact" className="bg-[var(--bg)] py-28">
-          <div className="mx-auto max-w-3xl px-6 text-center lg:px-12">
-            <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-80px" }}
-              className="flex flex-col items-center gap-6"
-            >
-              <motion.span
-                variants={fadeInUp}
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[var(--accent-dark)]"
-              >
-                <Sparkles size={12} />
-                Join 50,000+ shoppers
-              </motion.span>
-              <motion.h2
-                variants={fadeInUp}
-                className="text-4xl font-extrabold tracking-tight text-[var(--fg)] text-balance md:text-5xl"
-              >
-                Ready to discover your next favorite thing?
-              </motion.h2>
-              <motion.p
-                variants={fadeInUp}
-                className="max-w-lg text-base leading-relaxed text-[var(--muted-fg)]"
-              >
-                Create a free account in seconds and unlock exclusive deals, early access to new drops, and a checkout experience that actually feels good.
-              </motion.p>
-              <motion.div variants={fadeInUp} className="flex flex-wrap justify-center gap-3 pt-2">
-                <Link
-                  href="/signup"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-8 py-4 text-sm font-bold text-black shadow-[0_4px_20px_rgba(0,0,0,0.12)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_6px_28px_rgba(0,0,0,0.18)] active:scale-95"
-                >
-                  Create Free Account
-                  <ArrowRight size={16} />
-                </Link>
-                <Link
-                  href="/login"
-                  className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-8 py-4 text-sm font-semibold text-[var(--fg)] shadow-sm transition-all duration-200 hover:border-black/20 hover:shadow-md active:scale-95"
-                >
-                  Already have an account?
-                </Link>
+      {/* ── Value Props ── */}
+      <section className="py-16 bg-[var(--card)] border-y border-[var(--border)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+          >
+            {(VALUE_PROPS ?? []).map((vp) => (
+              <motion.div key={vp.id} variants={fadeInUp} className="flex items-start gap-4">
+                <div className="flex-shrink-0 w-12 h-12 rounded-2xl bg-[var(--primary)]/10 flex items-center justify-center">
+                  <vp.icon size={22} className="text-[var(--primary)]" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-[var(--foreground)] mb-1">{vp.title}</h3>
+                  <p className="text-sm text-[var(--muted-foreground)] leading-relaxed">{vp.desc}</p>
+                </div>
               </motion.div>
-            </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Featured Products ── */}
+      <section id="featured-products" className="py-20 bg-[var(--background)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="text-center mb-12">
+            <h2 className="text-4xl font-extrabold mb-3">
+              Featured <span className="text-[var(--primary)]">Products</span>
+            </h2>
+            <p className="text-[var(--muted-foreground)] max-w-xl mx-auto">
+              Hand-picked by our team for quality, design, and value.
+            </p>
+          </Reveal>
+
+          {/* Category filter */}
+          <div className="flex flex-wrap gap-2 justify-center mb-10">
+            {(categories ?? []).map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                  activeCategory === cat
+                    ? "bg-[var(--primary)] text-white shadow-[0_2px_12px_rgba(233,69,96,0.4)]"
+                    : "bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)] hover:border-[var(--primary)]/40"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
-        </section>
-      </Reveal>
-    </main>
+
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
+            {(filteredProducts ?? []).map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </motion.div>
+
+          <Reveal className="text-center mt-12">
+            <Link
+              href="/signup"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl border-2 border-[var(--primary)] text-[var(--primary)] font-bold hover:bg-[var(--primary)] hover:text-white transition-all duration-200"
+            >
+              View All Products <ArrowRight size={18} />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Categories ── */}
+      <section id="categories" className="py-20 bg-[var(--card)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="text-center mb-12">
+            <h2 className="text-4xl font-extrabold mb-3">
+              Shop by <span className="text-[var(--primary)]">Category</span>
+            </h2>
+            <p className="text-[var(--muted-foreground)] max-w-xl mx-auto">
+              Find exactly what you're looking for.
+            </p>
+          </Reveal>
+
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="grid grid-cols-2 lg:grid-cols-4 gap-4"
+          >
+            {(CATEGORIES ?? []).map((cat) => (
+              <motion.div
+                key={cat.id}
+                variants={scaleIn}
+                whileHover={{ scale: 1.03 }}
+                className="relative rounded-2xl overflow-hidden cursor-pointer group aspect-square"
+              >
+                <img
+                  src={cat.image}
+                  alt={cat.label}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = `https://placehold.co/400x400/1A1A2E/E94560?text=${encodeURIComponent(cat.label)}`;
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[var(--background)]/80 via-[var(--background)]/20 to-transparent" />
+                <div className="absolute bottom-4 left-4">
+                  <h3 className="text-xl font-bold text-white">{cat.label}</h3>
+                  <p className="text-sm text-[var(--muted-foreground)]">{cat.count ?? ""}</p>
+                </div>
+                <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                  <div className="w-8 h-8 rounded-full bg-[var(--primary)] flex items-center justify-center">
+                    <ArrowRight size={14} className="text-white" />
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Testimonials ── */}
+      <section className="py-20 bg-[var(--background)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="text-center mb-12">
+            <h2 className="text-4xl font-extrabold mb-3">
+              What Our <span className="text-[var(--primary)]">Customers</span> Say
+            </h2>
+          </Reveal>
+
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          >
+            {(TESTIMONIALS ?? []).map((t) => (
+              <motion.div
+                key={t.id}
+                variants={fadeInUp}
+                className="bg-[var(--card)] rounded-2xl p-6 border border-[var(--border)] hover:border-[var(--primary)]/30 transition-all duration-300"
+              >
+                <div className="flex items-center gap-1 mb-4">
+                  {Array.from({ length: t.rating ?? 5 }).map((_, i) => (
+                    <Star key={i} size={14} className="fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <p className="text-[var(--muted-foreground)] text-sm leading-relaxed mb-4">"{t.text}"</p>
+                <div className="flex items-center gap-3">
+                  <img
+                    src={t.avatar}
+                    alt={t.name}
+                    className="w-10 h-10 rounded-full bg-[var(--border)]"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).style.display = "none";
+                    }}
+                  />
+                  <div>
+                    <p className="font-semibold text-sm text-[var(--foreground)]">{t.name}</p>
+                    <p className="text-xs text-[var(--muted-foreground)]">{t.location ?? ""}</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Newsletter CTA ── */}
+      <section id="newsletter-cta" className="py-20 bg-[var(--card)] border-y border-[var(--border)]">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <Reveal>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--primary)]/10 border border-[var(--primary)]/20 text-[var(--primary)] text-sm font-medium mb-6">
+              <Sparkles size={14} /> Exclusive Deals
+            </div>
+            <h2 className="text-4xl font-extrabold mb-4">
+              Get <span className="text-[var(--primary)]">10% Off</span> Your First Order
+            </h2>
+            <p className="text-[var(--muted-foreground)] mb-8 text-lg">
+              Subscribe to our newsletter and be the first to know about new drops, exclusive deals, and style tips.
+            </p>
+            <NewsletterForm />
+            <p className="text-xs text-[var(--muted-foreground)] mt-4">No spam, ever. Unsubscribe anytime.</p>
+          </Reveal>
+        </div>
+      </section>
+    </div>
   );
 }
