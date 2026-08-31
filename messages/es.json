@@ -1,0 +1,234 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "new-arrivals": "Novedades",
+    "categories": "Categorías",
+    "deals": "Ofertas",
+    "sign-in": "Iniciar sesión",
+    "join-free": "Únete gratis"
+  },
+  "login-hero": {
+    "heading": "Bienvenido de vuelta",
+    "body": "Inicia sesión en tu cuenta de NovaDrop para acceder a tu carrito, rastrear pedidos y desbloquear ofertas exclusivas para miembros."
+  },
+  "signup-hero": {
+    "heading": "Únete a NovaDrop hoy",
+    "body": "Crea tu cuenta gratuita y obtén un 15% de descuento en tu primer pedido, más acceso anticipado a nuevos lanzamientos y ventas solo para miembros."
+  },
+  "login": {
+    "title": "Inicia sesión en tu cuenta",
+    "subtitle": "Ingresa tu correo electrónico y contraseña para acceder a tu cuenta.",
+    "emailLabel": "Correo electrónico",
+    "emailPlaceholder": "tu@ejemplo.com",
+    "passwordLabel": "Contraseña",
+    "passwordPlaceholder": "Mín. 8 caracteres",
+    "rememberMe": "Recuérdame durante 30 días",
+    "forgotPassword": "¿Olvidaste tu contraseña?",
+    "submitButton": "Iniciar sesión",
+    "noAccount": "¿No tienes cuenta?",
+    "createAccount": "Crear una cuenta gratuita",
+    "orContinueWith": "O continúa con",
+    "signingIn": "Iniciando sesión...",
+    "newHereHeading": "¿Eres nuevo? Únete a la comunidad.",
+    "newHereBody": "Crea una cuenta gratuita en menos de un minuto y desbloquea precios solo para miembros, acceso anticipado a lanzamientos y un feed de compras personalizado.",
+    "newHereCta": "Crear una cuenta gratuita",
+    "confirmationMessage": "Revisa tu correo electrónico para confirmar tu cuenta.",
+    "confirmationRequired": "Por favor verifica tu correo electrónico antes de iniciar sesión.",
+    "errors": {
+      "emailInvalid": "Ingresa una dirección de correo electrónico válida.",
+      "emailRequired": "El correo electrónico es obligatorio.",
+      "invalidCredentials": "El correo electrónico o la contraseña son incorrectos.",
+      "passwordRequired": "La contraseña es obligatoria.",
+      "passwordShort": "La contraseña debe tener al menos 8 caracteres.",
+      "unexpected": "Algo salió mal. Por favor intenta de nuevo."
+    },
+    "heading": "Bienvenido de vuelta",
+    "hidePassword": "Ocultar contraseña",
+    "resendAction": "Reenviar correo de confirmación",
+    "resendLoading": "Enviando...",
+    "resendSuccess": "Correo de confirmación enviado.",
+    "showPassword": "Mostrar contraseña",
+    "signupLink": "Crear una cuenta",
+    "socialProof": "Únete a miles de compradores satisfechos.",
+    "subheading": "Inicia sesión en tu cuenta para continuar comprando.",
+    "submit": "Iniciar sesión"
+  },
+  "signup": {
+    "title": "Crear tu cuenta",
+    "subtitle": "Completa tus datos a continuación para comenzar.",
+    "fullNameLabel": "Nombre completo",
+    "fullNamePlaceholder": "Tu nombre y apellido",
+    "emailLabel": "Correo electrónico",
+    "emailPlaceholder": "tu@ejemplo.com",
+    "passwordLabel": "Contraseña",
+    "passwordPlaceholder": "Mín. 8 caracteres",
+    "confirmPasswordLabel": "Confirmar contraseña",
+    "confirmPasswordPlaceholder": "Vuelve a ingresar tu contraseña",
+    "submitButton": "Crear mi cuenta",
+    "alreadyMember": "¿Ya eres miembro?",
+    "signIn": "Inicia sesión en su lugar",
+    "creatingAccount": "Creando cuenta...",
+    "welcomeDiscount": "Tu descuento de bienvenida del 15% se aplica automáticamente en el pago",
+    "termsNotice": "Al crear una cuenta, aceptas nuestros Términos de servicio y Política de privacidad",
+    "alreadyMemberHeading": "¿Ya eres miembro de NovaDrop?",
+    "alreadyMemberBody": "Bienvenido de vuelta — inicia sesión para acceder a tu carrito guardado, historial de pedidos y ofertas exclusivas para miembros.",
+    "alreadyMemberCta": "Inicia sesión en tu cuenta",
+    "confirmLabel": "Confirmar contraseña",
+    "confirmPlaceholder": "Confirma tu contraseña",
+    "error": {
+      "confirmRequired": "Por favor, confirma tu contraseña.",
+      "emailInvalid": "Ingresa una dirección de correo válida.",
+      "emailRequired": "El correo electrónico es obligatorio.",
+      "generic": "Error al registrarse. Por favor, intenta de nuevo.",
+      "nameRequired": "El nombre es obligatorio.",
+      "passwordMismatch": "Las contraseñas no coinciden.",
+      "passwordRequired": "La contraseña es obligatoria.",
+      "passwordShort": "La contraseña debe tener al menos 8 caracteres."
+    },
+    "heading": "Crear tu cuenta",
+    "hidePassword": "Ocultar contraseña",
+    "loginLink": "¿Ya tienes una cuenta? Inicia sesión",
+    "nameLabel": "Nombre completo",
+    "namePlaceholder": "Ingresa tu nombre completo",
+    "panel": {
+      "badge": "¿Por qué unirse?",
+      "body": "Obtén ofertas exclusivas, pago más rápido y seguimiento de pedidos.",
+      "heading": "Compra Inteligente"
+    },
+    "passwordStrength": "Usa 8+ caracteres con mayúsculas, números y símbolos.",
+    "showPassword": "Mostrar contraseña",
+    "subheading": "Únete a nosotros y comienza a comprar hoy.",
+    "submit": "Crear Cuenta",
+    "submitting": "Creando cuenta...",
+    "success": {
+      "body": "Tu cuenta está lista. Comienza a explorar nuestra colección.",
+      "cta": "Comenzar a Comprar",
+      "title": "¡Bienvenido!"
+    },
+    "terms": {
+      "and": "Y",
+      "prefix": "Acepto los",
+      "privacy": "Política de Privacidad",
+      "tos": "Términos de Servicio"
+    },
+    "testimonial": {
+      "name": "Sarah M.",
+      "quote": "La mejor experiencia de compra. ¡Entrega rápida y excelente servicio al cliente!",
+      "role": "Comprador Verificado"
+    }
+  },
+  "hero": [
+    "New arrivals added every Monday — stay ahead of the trend",
+    "Free returns within 30 days, no questions asked",
+    "Members unlock exclusive early-access deals"
+  ],
+  "featured-products": [
+    {
+      "name": "Aero Slim Wireless Earbuds",
+      "description": "Crystal-clear 40hr audio, active noise cancellation, and a charging case that fits in your palm.",
+      "price": "89.99",
+      "rating": "4.8",
+      "category": "Electronics & Gadgets",
+      "slug": "aero-slim-wireless-earbuds"
+    },
+    {
+      "name": "Urban Drift Sneakers",
+      "description": "Lightweight knit upper meets memory-foam insole. Available in 6 colorways.",
+      "price": "124.00",
+      "rating": "4.7",
+      "category": "Fashion & Apparel",
+      "slug": "urban-drift-sneakers"
+    },
+    {
+      "name": "LumiGlow Skincare Set",
+      "description": "Vitamin C serum, hydrating mist, and SPF 50 moisturiser in a gift-ready box.",
+      "price": "64.50",
+      "rating": "4.9",
+      "category": "Beauty & Skincare",
+      "slug": "lumiglow-skincare-set"
+    },
+    {
+      "name": "Apex 27\" Curved Monitor",
+      "description": "QHD 165Hz panel with 1ms response time, perfect for work and play.",
+      "price": "349.00",
+      "rating": "4.6",
+      "category": "Electronics & Gadgets",
+      "slug": "apex-27-curved-monitor"
+    },
+    {
+      "name": "Nomad Carry-On Pro",
+      "description": "Polycarbonate shell, TSA-approved lock, and a built-in USB-A charging port.",
+      "price": "189.00",
+      "rating": "4.8",
+      "category": "Sports & Outdoors",
+      "slug": "nomad-carry-on-pro"
+    },
+    {
+      "name": "CloudWeave Hoodie",
+      "description": "Brushed fleece interior, kangaroo pocket, and a relaxed fit that goes from gym to street.",
+      "price": "58.00",
+      "rating": "4.7",
+      "category": "Fashion & Apparel",
+      "slug": "cloudweave-hoodie"
+    }
+  ],
+  "categories": [
+    {
+      "name": "Fashion & Apparel",
+      "description": "Trending fits for every season and every occasion",
+      "slug": "fashion-apparel"
+    },
+    {
+      "name": "Electronics & Gadgets",
+      "description": "The latest tech to power your day",
+      "slug": "electronics-gadgets"
+    },
+    {
+      "name": "Beauty & Skincare",
+      "description": "Glow-up essentials from trusted brands",
+      "slug": "beauty-skincare"
+    },
+    {
+      "name": "Home & Living",
+      "description": "Upgrade your space with modern, affordable design",
+      "slug": "home-living"
+    },
+    {
+      "name": "Sports & Outdoors",
+      "description": "Gear built for performance, styled for the street",
+      "slug": "sports-outdoors"
+    },
+    {
+      "name": "Deals & Bundles",
+      "description": "Stack savings on our best-value multi-item sets",
+      "slug": "deals-bundles"
+    }
+  ],
+  "newsletter-cta": [
+    "Exclusive subscriber-only promo codes every week",
+    "First look at new arrivals before they go live",
+    "Personalised picks based on your browsing style"
+  ],
+  "footer": [
+    "Shop — New Arrivals, Best Sellers, Sale, Gift Cards",
+    "Help — Track My Order, Returns & Exchanges, Size Guide, FAQs",
+    "Company — About Us, Careers, Press, Sustainability",
+    "Legal — Privacy Policy, Terms of Service, Cookie Settings",
+    "Follow us — @novadrop on Instagram, TikTok, and Pinterest",
+    "© 2024 NovaDrop Inc. All rights reserved."
+  ],
+  "login-form": [
+    "Email address — the address you registered with (e.g. you@example.com)",
+    "Password — minimum 8 characters, case-sensitive",
+    "Remember me — stay signed in on this device for 30 days",
+    "Forgot password? — reset via a secure link sent to your inbox"
+  ],
+  "signup-form": [
+    "Full name — so we can personalise your experience",
+    "Email address — used to send your order confirmations",
+    "Password — minimum 8 characters, mix letters and numbers",
+    "Confirm password — must match the password above",
+    "Your 15% welcome discount is applied automatically at checkout",
+    "By creating an account you agree to our Terms of Service and Privacy Policy"
+  ]
+}

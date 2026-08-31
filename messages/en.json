@@ -1,0 +1,234 @@
+{
+  "nav": {
+    "home": "Home",
+    "new-arrivals": "New Arrivals",
+    "categories": "Categories",
+    "deals": "Deals",
+    "sign-in": "Sign In",
+    "join-free": "Join Free"
+  },
+  "hero": [
+    "New arrivals added every Monday — stay ahead of the trend",
+    "Free returns within 30 days, no questions asked",
+    "Members unlock exclusive early-access deals"
+  ],
+  "featured-products": [
+    {
+      "name": "Aero Slim Wireless Earbuds",
+      "description": "Crystal-clear 40hr audio, active noise cancellation, and a charging case that fits in your palm.",
+      "price": "89.99",
+      "rating": "4.8",
+      "category": "Electronics & Gadgets",
+      "slug": "aero-slim-wireless-earbuds"
+    },
+    {
+      "name": "Urban Drift Sneakers",
+      "description": "Lightweight knit upper meets memory-foam insole. Available in 6 colorways.",
+      "price": "124.00",
+      "rating": "4.7",
+      "category": "Fashion & Apparel",
+      "slug": "urban-drift-sneakers"
+    },
+    {
+      "name": "LumiGlow Skincare Set",
+      "description": "Vitamin C serum, hydrating mist, and SPF 50 moisturiser in a gift-ready box.",
+      "price": "64.50",
+      "rating": "4.9",
+      "category": "Beauty & Skincare",
+      "slug": "lumiglow-skincare-set"
+    },
+    {
+      "name": "Apex 27\" Curved Monitor",
+      "description": "QHD 165Hz panel with 1ms response time, perfect for work and play.",
+      "price": "349.00",
+      "rating": "4.6",
+      "category": "Electronics & Gadgets",
+      "slug": "apex-27-curved-monitor"
+    },
+    {
+      "name": "Nomad Carry-On Pro",
+      "description": "Polycarbonate shell, TSA-approved lock, and a built-in USB-A charging port.",
+      "price": "189.00",
+      "rating": "4.8",
+      "category": "Sports & Outdoors",
+      "slug": "nomad-carry-on-pro"
+    },
+    {
+      "name": "CloudWeave Hoodie",
+      "description": "Brushed fleece interior, kangaroo pocket, and a relaxed fit that goes from gym to street.",
+      "price": "58.00",
+      "rating": "4.7",
+      "category": "Fashion & Apparel",
+      "slug": "cloudweave-hoodie"
+    }
+  ],
+  "categories": [
+    {
+      "name": "Fashion & Apparel",
+      "description": "Trending fits for every season and every occasion",
+      "slug": "fashion-apparel"
+    },
+    {
+      "name": "Electronics & Gadgets",
+      "description": "The latest tech to power your day",
+      "slug": "electronics-gadgets"
+    },
+    {
+      "name": "Beauty & Skincare",
+      "description": "Glow-up essentials from trusted brands",
+      "slug": "beauty-skincare"
+    },
+    {
+      "name": "Home & Living",
+      "description": "Upgrade your space with modern, affordable design",
+      "slug": "home-living"
+    },
+    {
+      "name": "Sports & Outdoors",
+      "description": "Gear built for performance, styled for the street",
+      "slug": "sports-outdoors"
+    },
+    {
+      "name": "Deals & Bundles",
+      "description": "Stack savings on our best-value multi-item sets",
+      "slug": "deals-bundles"
+    }
+  ],
+  "newsletter-cta": [
+    "Exclusive subscriber-only promo codes every week",
+    "First look at new arrivals before they go live",
+    "Personalised picks based on your browsing style"
+  ],
+  "footer": [
+    "Shop — New Arrivals, Best Sellers, Sale, Gift Cards",
+    "Help — Track My Order, Returns & Exchanges, Size Guide, FAQs",
+    "Company — About Us, Careers, Press, Sustainability",
+    "Legal — Privacy Policy, Terms of Service, Cookie Settings",
+    "Follow us — @novadrop on Instagram, TikTok, and Pinterest",
+    "© 2024 NovaDrop Inc. All rights reserved."
+  ],
+  "login-hero": {
+    "heading": "Welcome Back",
+    "body": "Sign in to your NovaDrop account to access your cart, track orders, and unlock member-exclusive deals."
+  },
+  "login-form": [
+    "Email address — the address you registered with (e.g. you@example.com)",
+    "Password — minimum 8 characters, case-sensitive",
+    "Remember me — stay signed in on this device for 30 days",
+    "Forgot password? — reset via a secure link sent to your inbox"
+  ],
+  "signup-hero": {
+    "heading": "Join NovaDrop Today",
+    "body": "Create your free account and get 15% off your first order, plus early access to new drops and members-only sales."
+  },
+  "signup-form": [
+    "Full name — so we can personalise your experience",
+    "Email address — used to send your order confirmations",
+    "Password — minimum 8 characters, mix letters and numbers",
+    "Confirm password — must match the password above",
+    "Your 15% welcome discount is applied automatically at checkout",
+    "By creating an account you agree to our Terms of Service and Privacy Policy"
+  ],
+  "login": {
+    "title": "Sign In to Your Account",
+    "subtitle": "Enter your email and password to access your account.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Min. 8 characters",
+    "rememberMe": "Remember me for 30 days",
+    "forgotPassword": "Forgot password?",
+    "submitButton": "Sign In",
+    "noAccount": "Don't have an account?",
+    "createAccount": "Create a free account",
+    "orContinueWith": "Or continue with",
+    "signingIn": "Signing in...",
+    "newHereHeading": "New here? Join the community.",
+    "newHereBody": "Create a free account in under a minute and unlock member-only prices, early access to drops, and a personalised shopping feed.",
+    "newHereCta": "Create a Free Account",
+    "confirmationMessage": "Check your email to confirm your account.",
+    "confirmationRequired": "Please verify your email before logging in.",
+    "errors": {
+      "emailInvalid": "Enter a valid email address.",
+      "emailRequired": "Email is required.",
+      "invalidCredentials": "Email or password is incorrect.",
+      "passwordRequired": "Password is required.",
+      "passwordShort": "Password must be at least 8 characters.",
+      "unexpected": "Something went wrong. Please try again."
+    },
+    "heading": "Welcome Back",
+    "hidePassword": "Hide password",
+    "resendAction": "Resend confirmation email",
+    "resendLoading": "Sending...",
+    "resendSuccess": "Confirmation email sent.",
+    "showPassword": "Show password",
+    "signupLink": "Create an account",
+    "socialProof": "Join thousands of happy shoppers.",
+    "subheading": "Sign in to your account to continue shopping.",
+    "submit": "Sign In"
+  },
+  "signup": {
+    "title": "Create Your Account",
+    "subtitle": "Fill in your details below to get started.",
+    "fullNameLabel": "Full name",
+    "fullNamePlaceholder": "Your first and last name",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Min. 8 characters",
+    "confirmPasswordLabel": "Confirm password",
+    "confirmPasswordPlaceholder": "Re-enter your password",
+    "submitButton": "Create My Account",
+    "alreadyMember": "Already a member?",
+    "signIn": "Sign in instead",
+    "creatingAccount": "Creating account...",
+    "welcomeDiscount": "Your 15% welcome discount is applied automatically at checkout",
+    "termsNotice": "By creating an account you agree to our Terms of Service and Privacy Policy",
+    "alreadyMemberHeading": "Already a NovaDrop member?",
+    "alreadyMemberBody": "Welcome back — sign in to access your saved cart, order history, and exclusive member-only offers.",
+    "alreadyMemberCta": "Sign in to your account",
+    "confirmLabel": "Confirm Password",
+    "confirmPlaceholder": "Confirm your password",
+    "error": {
+      "confirmRequired": "Please confirm your password.",
+      "emailInvalid": "Enter a valid email address.",
+      "emailRequired": "Email is required.",
+      "generic": "Signup failed. Please try again.",
+      "nameRequired": "Name is required.",
+      "passwordMismatch": "Passwords don't match.",
+      "passwordRequired": "Password is required.",
+      "passwordShort": "Password must be at least 8 characters."
+    },
+    "heading": "Create Your Account",
+    "hidePassword": "Hide password",
+    "loginLink": "Already have an account? Sign in",
+    "nameLabel": "Full Name",
+    "namePlaceholder": "Enter your full name",
+    "panel": {
+      "badge": "Why join us?",
+      "body": "Get exclusive deals, faster checkout, and order tracking.",
+      "heading": "Shop Smarter"
+    },
+    "passwordStrength": "Use 8+ characters with uppercase, numbers, and symbols.",
+    "showPassword": "Show password",
+    "subheading": "Join us and start shopping today.",
+    "submit": "Create Account",
+    "submitting": "Creating account...",
+    "success": {
+      "body": "Your account is ready. Start exploring our collection.",
+      "cta": "Start Shopping",
+      "title": "Welcome!"
+    },
+    "terms": {
+      "and": "And",
+      "prefix": "I agree to the",
+      "privacy": "Privacy Policy",
+      "tos": "Terms of Service"
+    },
+    "testimonial": {
+      "name": "Sarah M.",
+      "quote": "Best shopping experience ever. Fast delivery and great customer service!",
+      "role": "Verified Buyer"
+    }
+  }
+}
