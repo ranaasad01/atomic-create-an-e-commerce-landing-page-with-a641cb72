@@ -24,10 +24,14 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const supabase = await createClient();
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
+  let session = null;
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase.auth.getSession();
+    session = data?.session ?? null;
+  } catch {
+    session = null;
+  }
 
   return (
     <html lang="en">
